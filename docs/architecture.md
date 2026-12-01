@@ -2,14 +2,22 @@
 
 ```mermaid
 flowchart TD
-    Script["test.py<br/>defines and runs test_add()"]
-    Add["package/add.py<br/>add(a, b)"]
-    Sub["package/sub.py<br/>sub(a, b)"]
-    Console["Console output"]
+    subgraph Runtime["Python runtime"]
+        Test["test.py<br/>test_add()"]
+        Output["Console output"]
+    end
 
-    Script -->|"calls add(1, 2) and add(-1, 1)"| Add
-    Script -->|"calls sub(1, 2)"| Sub
-    Add -->|"returns a + b"| Script
-    Sub -->|"returns abs(a - b)"| Script
-    Script -->|"prints results"| Console
+    subgraph Package["package"]
+        Add["add.py<br/>add(a, b)"]
+        Sub["sub.py<br/>sub(a, b)"]
+    end
+
+    Test -->|"import add"| Add
+    Test -->|"import sub"| Sub
+    Test -->|"add(1, 2)"| Add
+    Test -->|"add(-1, 1)"| Add
+    Test -->|"sub(1, 2)"| Sub
+    Add -->|"return a + b"| Test
+    Sub -->|"return abs(a - b)"| Test
+    Test -->|"print returned values"| Output
 ```
